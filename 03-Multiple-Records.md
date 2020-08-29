@@ -10,7 +10,7 @@ Feature: Check multiple records from response
   
   
     Scenario Outline: Get call test for multiple records
-    Given path '/api/users/' + <path>
+    Given path '/api/users/' + &lt;path&gt;
     When method GET
     Then status=200
     And match response == expectedoutput[<record>]
