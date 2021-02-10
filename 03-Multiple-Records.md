@@ -13,7 +13,7 @@ Feature: Check multiple records from response
     Given path '/api/users/' + &lt;path&gt;
     When method GET
     Then status=200
-    And match response == expectedoutput[<record>]
+    And match response == expectedoutput[&lt;record&gt;]
     
     Examples:
     | path  | record | 
