@@ -63,3 +63,12 @@ public class MultipleRecordTestRunner {
 
 }
 </pre>
+
+## Explanation
+* Here we have combined multiple scenarios and multiple files
+* The same scenario outline can be split to two scenarios
+* We can read two json files and store the file data into two variables
+* Then match the two result variable with the two responses
+* Just imagine if we have 100s of scenarios, it will never be efficient
+* So this is the best approach, combine all the json data into one file
+* Then use index to compare with the json array 
