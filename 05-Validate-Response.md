@@ -63,7 +63,7 @@ public class ValidateTestRunner {
 *  from multiple lines to single line we can use this website 
 *  `https://tools.knowledgewalls.com/jsontostring`
 *  But having the response in external file is the best practice. 
-*
+
 *** 
 * If we want to check a particular field in the respnse
 * Then we will follow the hierarchy response.data.id in this example
@@ -77,8 +77,9 @@ public class ValidateTestRunner {
 * only value comparison won't happen.    
 ***
 * If we want to check the field is available in the response
-* check this way : response.data.last_name != null    
+* check this way : `response.data.last_name != null    `
 * If we want to check the field is not available in the response
 * first store the response in a variable, if the field is not available
 * then it will return null & then compare that value with null
 * if both matches means the field doesn't exist.
+* refer the job_code example above
