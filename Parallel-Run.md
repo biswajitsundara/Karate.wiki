@@ -141,3 +141,28 @@ Above we see its running in parallel and generating the cucumber report. If we w
         generateReport("target/surefire-reports");
     }
 </pre>
+
+## Exclude Feature/Scenario
+You can exclude feature files/scenarios by applying `@ignore` tag.
+<br><br>Feature File
+<pre>
+@ignore
+Feature: User details
+  
+  Background:
+      * url 'https://reqres.in'
+
+  Scenario: Get call test
+    Given path '/api/users/2'
+    When method GET
+    Then status=200
+    Then print response
+    * call sleep 10
+</pre>
+Runner File
+<pre>
+@KarateOptions(tags = "~@ignore") 
+public class TestRunner {
+
+}
+</pre>
