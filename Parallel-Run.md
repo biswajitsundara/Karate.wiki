@@ -129,7 +129,7 @@ public class ParallelTestRunner {
 * The karate log will be available at `\target\karate.log`
 * I have intentionally commented out `appender-ref ref="STDOUT"` so that it doesn't print all the run time information in console.
 * Lets say we have two scenarios in a feature file and we want to run only one scenario in parallel then add the tag `@parallel=false` above the scenario that we don't want to run in parallel. The feature files will still run in parallel only this scenario will run in sequential. 
-* If we want to delay the execution to test if the scenarios are running in parallel then use the step `* call sleep 10` and it will add ten seconds.
+
 
 ## Generate only Cucumber Report
 Above we see its running in parallel and generating the cucumber report. If we want to generate only the cucumber report and don't bother about parallel run then simply use the below code in the method testParallel()
@@ -156,7 +156,6 @@ Feature: User details
     When method GET
     Then status=200
     Then print response
-    * call sleep 10
 </pre>
 Runner File
 <pre>
