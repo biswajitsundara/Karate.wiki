@@ -43,3 +43,33 @@ public class BasicPayLoadTest {
 
 }
 </pre>
+
+## Adding header information
+* If we have multiple header information then use `headers` instead of `header`
+<pre>And headers {Content-Type:'application/json', 'Accept:application/json'}</pre>
+* If the header information is common to all scenarios then move it to background section and that's it
+<pre>
+Feature: Basic Payload Test
+  
+  Background:
+      * def jsonPayload = read('./data/data.json')
+      * url 'https://reqres.in/api/users'
+      * header Content-Type = 'application/json'
+
+  Scenario: Create user details
+    Given request jsonPayload
+    When method POST
+    Then status=201
+    And print response
+</pre>
+
+## Adding Query Parms
+Sometimes we will see the end points this way `/api/users?delay=10` whatever comes after the question mark is the query parameter and then the value for the parameter. We need to use `param delay = 10` to add the parameter to the end point
+<pre>
+  Scenario: Create user details with delay
+    Given request jsonPayload
+    And param delay = 10
+    When method POST
+    Then status=201
+    And print response
+</pre>
