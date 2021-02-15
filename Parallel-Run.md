@@ -25,6 +25,35 @@ Add below maven dependency in `pom.xml` file
 &lt;/dependency&gt;
 </pre>
 
+## Add logging configuration
+Add `logback-test.xml` under `src\test\java`
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;configuration&gt;
+ 
+    &lt;appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender"&gt;
+        &lt;encoder&gt;
+            &lt;pattern&gt;%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n&lt;/pattern&gt;
+        &lt;/encoder&gt;
+    &lt;/appender&gt;
+  
+    &lt;appender name="FILE" class="ch.qos.logback.core.FileAppender"&gt;
+        &lt;file&gt;target/karate.log&lt;/file&gt;
+        &lt;encoder&gt;
+            &lt;pattern&gt;%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n&lt;/pattern&gt;
+        &lt;/encoder&gt;
+    &lt;/appender&gt;    
+   
+    &lt;logger name="com.intuit.karate" level="DEBUG"/&gt;
+   
+    &lt;root level="info"&gt;
+         &lt;!-- &lt;appender-ref ref="STDOUT" /&gt; --&gt;
+        &lt;appender-ref ref="FILE" /&gt;
+    &lt;/root&gt;
+  
+&lt;/configuration&gt;
+</pre>
+
 ## Create BasicFeature1.feature
 <pre>
 Feature: User details
@@ -97,3 +126,18 @@ public class ParallelTestRunner {
 ## Execute Test
 * Run the `ParallelTestRunner.java `
 * It will create reports at `\target\cucumber-html-reports\overview-features.html`
+* The karate log will be available at `\target\karate.log`
+* I have intentionally commented out `appender-ref ref="STDOUT"` so that it doesn't print all the run time information in console.
+* Check various settings related to karate logging here - https://github.com/intuit/karate and section `(Logging)`
+* Lets say we have two scenarios in a feature file and we want to run only one scenario in parallel then add the tag `@parallel=false` above the scenario that we don't want to run in parallel. The feature files will still run in parallel only this scenario will run in sequential. 
+* If we want to delay the execution to test if the scenarios are running in parallel then use the step `* call sleep 10` and it will add ten seconds.
+
+## Generate only Cucumber Report
+Above we see its running in parallel and generating the cucumber report. If we want to generate only the cucumber report and don't bother about parallel run then simply use the below code in the method testParallel()
+
+<pre>
+ @Test
+    public void testParallel() {
+        generateReport("target/surefire-reports");
+    }
+</pre>
