@@ -10,6 +10,7 @@ If we want to POST data then follow this approach
 
   Scenario: Create user details
     Given request jsonPayload
+    And header Content-Type = 'application/json'
     When method POST
     Then status=201
     And print response
