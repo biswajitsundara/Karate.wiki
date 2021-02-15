@@ -73,3 +73,4 @@ Sometimes we will see the end points this way `/api/users?delay=10` whatever com
     Then status=201
     And print response
 </pre>
+If we want to pass multiple parameters then use `And params {delay:10,cnty:ind}` etc.This can be moved to background section also if its applicable to all the scenarios.
