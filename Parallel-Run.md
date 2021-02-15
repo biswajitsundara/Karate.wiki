@@ -128,7 +128,6 @@ public class ParallelTestRunner {
 * It will create reports at `\target\cucumber-html-reports\overview-features.html`
 * The karate log will be available at `\target\karate.log`
 * I have intentionally commented out `appender-ref ref="STDOUT"` so that it doesn't print all the run time information in console.
-* Check various settings related to karate logging here - https://github.com/intuit/karate and section `(Logging)`
 * Lets say we have two scenarios in a feature file and we want to run only one scenario in parallel then add the tag `@parallel=false` above the scenario that we don't want to run in parallel. The feature files will still run in parallel only this scenario will run in sequential. 
 * If we want to delay the execution to test if the scenarios are running in parallel then use the step `* call sleep 10` and it will add ten seconds.
 
@@ -166,3 +165,7 @@ public class TestRunner {
 
 }
 </pre>
+
+## Reference
+* Karate Parallel run demo - https://github.com/intuit/karate/blob/master/karate-demo/src/test/java/demo/DemoTestParallel.java
+* Karate log - https://github.com/intuit/karate check section `Logging`
