@@ -1,4 +1,4 @@
-We can store the java methods in an external file and then call them in our feature file. This is really helpful to manipulate the data. For example if we want to pass on the current date in API request or if we want to parse the response and then validate etc.
+We can store the java methods in an external file and then call them in our feature file. This is really helpful to manipulate the data. E.g if we want to pass on the current date in API request or if we want to parse the response and then validate etc.
 
 ## Feature file
 \src\test\java\tests\java\JavaTest.feature
@@ -72,3 +72,9 @@ public class BasicTestRunner {
 
 }
 </pre>
+
+## Notes
+* First access the file and store it in a variable  `* def javafn = Java.type('tests.java.JavaMethods')`
+* The format is `Java.type(package.filename)`. Please note, the file extension is not included.
+* If we are accessing non static method then we will have to use new keyword.  `* def result = new javafn().nonStaticMethod() `
+* For accessing static methods we can simply call the method. `* def result2 = javafn.parameterizedStaticMethod("Karate")`
