@@ -30,3 +30,22 @@ When we define variables `using def` then have a single space.
 //Correct
 * def expectedOutput = read('../data/result.json')
 </pre>
+
+## Call Functions
+Most of the time we write the function under background but unless we call it, it won't have any effect. Also pass parameter as required by the functions. 
+<pre>
+Background:
+    * def sleep =
+      """
+      function(seconds){
+        for(i = 0; i <= seconds; i++)
+        {
+          java.lang.Thread.sleep(1*1000);
+          karate.log(i);
+        }
+      }
+      """
+Scenario:
+   -------
+   * call sleep 10
+</pre>
