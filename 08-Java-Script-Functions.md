@@ -1,4 +1,4 @@
-Sometimes we would need to manipulate data before or after karate scenario steps and java script functions help us in doing so.
+Sometimes we would need to manipulate data before or after karate scenario steps and java script functions help us in doing so. This helps us to perform different types of validations.
 
 ## Single Line Function
 <pre>
