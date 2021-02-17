@@ -1,0 +1,32 @@
+## Request should be done before the POST
+This is a common mistake people do often is writing `request` step after the `POST` step and that's not correct. We will have to place the request step before the POST step always. If we are declaring the header or param under background then that's fine however if we are keeping them in `Scenario` then have it before the `POST`
+
+<pre>
+//Incorrect
+Scenario:
+    Given method POST
+    When request jsonPayload
+
+//Correct
+Scenario:
+    Given request jsonPayload
+    When method POST
+</pre>
+
+## Single Space is Allowed
+In Karate feature file when we put `equals(=)`or `match(==)` then remember to have only single space. If we put double space by mistake then it will throw the error that there's no matching step definition found.
+<pre>
+//Incorrect (two spaces after = symbol)
+* def expectedOutput  =  read('../data/result.json')
+
+//Correct
+* def expectedOutput = read('../data/result.json')
+</pre>
+When we define variables `using def` then have a single space.
+<pre>
+//Incorrect
+*def expectedOutput=read('../data/result.json')
+
+//Correct
+* def expectedOutput = read('../data/result.json')
+</pre>
