@@ -81,9 +81,11 @@ Lets say we have one common authorization scheme across feature files. Then we c
  var result = karate.callSingle('classpath:tests/authorization/UserAuthentication.feature');
  config.authInfo = result
  config.auth = {accessToken:result.accessToken}
+ return config;
 
 //Feature file
 And print authInfo
 And print authInfo.accessToken
 And print auth
 <pre>
+Directly use config.authInfo etc and that will add the field authInfo to the existing config object. 
