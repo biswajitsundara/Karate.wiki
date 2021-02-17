@@ -49,3 +49,21 @@ Scenario:
    -------
    * call sleep 10
 </pre>
+
+## Call another scenario from a scenario
+First of all this is an anti pattern and never use it. Try other alternatives like background, karate config.js etc. However if we need to do it then this is the way.
+<pre>
+//File name Sample.feature
+Feature: Call one scenario into another
+
+@tag1
+Scenario:
+   Given 'This is a test'
+
+@tag2
+Scenario:
+   Given 'This is a test'
+   And result = call read('Sample.feature@tag1')
+</pre>
+
+Lets say if we have another feature file `Sample1` under the same package and want to call a scenario from there, then use this approach just change the filename to Sample1
