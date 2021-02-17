@@ -26,9 +26,9 @@ We can execute the test suites or single feature file using maven test.
 * mvn test "-Dkarate.options=--tags ~@ignore classpath:demo/cats/cats.feature" -Dtest=DemoTestParallel
 
 ## Default Settings
-By default the feature files are expected to be at src/test/resources. However if we want to keep it somewhere else then add below code in the POM.xml file. Also please note that the Runner file needs to be under the same folder where feature files are else it won't work.
-* For example feature files are at src/test/java/tests/..
-* The runner file needs to be at src/test/java/tests/Runner.java
+By default the feature files are expected to be at `src/test/resources`. However if we want to keep it somewhere else then add below code in the POM.xml file. Also please note that the Runner file needs to be under the same folder where feature files are else it won't work.
+* For example feature files are at `src/test/java/tests/..`
+* The runner file needs to be at `src/test/java/tests/KarateTestRunner.java`
 <pre>
 &lt;build&gt;
 	&lt;testResources&gt;
