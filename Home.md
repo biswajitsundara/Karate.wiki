@@ -2,6 +2,7 @@
 * API tests are written using Behaviour Driven Development (BDD) Gherkin syntax
 * There's no need to write step definition file as that's already embeded in the Karate Framework.
 * Just Prepare the feature file & then run using Karate runner file.
+* We can write java script/java methods to manipulate data
 
 ## Maven Dependencies
 <pre>
