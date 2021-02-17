@@ -3,6 +3,7 @@ Karate configuration file is a key component in Karate framework. Its basically 
 * Configure url,proxy, authorization token
 * Dynamically change the variable values based on environment (url value is often changed)
 * This file is called by default, no need to call this in any way
+* Remember the variables in karate config.js get `initialized/re initialized` after every feature file. If we need to assign values only once then we need to use callSingle. 
 
 ## File location
 Keep the file at this location  `src/test/java`
