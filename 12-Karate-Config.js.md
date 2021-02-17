@@ -72,3 +72,18 @@ public class ConfigTestRunner {
 	}
 }
 </pre>
+
+## Handle authorization token
+Lets say we have one common authorization scheme across feature files. Then we can have the authorization token generated in one feature file and then use it across. We will have to use `callSingle` if the requirement is to generate the authrozation token only once.
+<pre>
+//Changes in karate-config.js file
+//We can pass argument to the feature file also (just put a comma and add parameter ('classpath:..',parameter)
+ var result = karate.callSingle('classpath:tests/authorization/UserAuthentication.feature');
+ config.authInfo = result
+ config.auth = {accessToken:result.accessToken}
+
+//Feature file
+And print authInfo
+And print authInfo.accessToken
+And print auth
+<pre>
