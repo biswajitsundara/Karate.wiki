@@ -67,3 +67,18 @@ Scenario:
 </pre>
 
 Lets say if we have another feature file `Sample1` under the same package and want to call a scenario from there, then use this approach just change the filename to Sample1
+
+## Compare all fields except one field
+Lets say we have fetched the JSON response and we want to compare against a static file that we have. Also in this scenario we want to skip comparing some fields. Then we need to write `#ignore` as a value for those fields.
+
+<pre>
+It will compare all fields except the ignore
+"data": {
+    "last_name": "Weaver",
+    "id": "#ignore",
+    "avatar": "https://reqres.in/img/faces/2-image.jpg",
+    "first_name": "Janet",
+    "email": "janet.weaver@reqres.in"
+  }
+}
+</pre>
