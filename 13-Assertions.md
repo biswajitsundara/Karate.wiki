@@ -52,3 +52,10 @@ Feature: User details
     And match response.total == 12
     And assert response.total > 10
 </pre>
+
+### Notes
+* Let's say if we want to assert the value returned from a function.
+<pre>
+def result = sum(1,2)
+assert sum(1,2) == 3
+</pre>
